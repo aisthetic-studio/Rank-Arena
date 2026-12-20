@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RankArena | Practice. Compete. Conquer.</title>
+  <meta name="theme-color" content="#070b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<section id="view-home" class="view active">
+  <header class="topbar">
+    <a class="brand" href="#home">RankArena</a>
+    <nav>
+      <button class="btn ghost" data-go="auth" data-mode="login">Log in</button>
+      <button class="btn gold" data-go="auth" data-mode="register">Join the arena</button>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="hero-copy">
+      <h1>Three seats.<br>One rank table.</h1>
+      <p class="lead">A private mock-test tracker for our TG LAWCET 2027 preparation. Log every mock, see who leads, and watch your own line climb.</p>
+      <div class="hero-actions">
+        <button class="btn gold" data-go="auth" data-mode="register">Create your account</button>
+        <button class="btn ghost" data-go="auth" data-mode="login">I already have one</button>
+      </div>
+      <p class="tag">Practice. Compete. Conquer.</p>
+    </div>
+
+    <!-- The signature element: three empty seats on the rank table -->
+    <div class="seats" aria-label="Three rank seats, waiting for students">
+      <div class="seat s2"><span class="pos">2</span><span class="who">Open seat</span></div>
+      <div class="seat s1"><span class="pos">1</span><span class="who">Open seat</span></div>
+      <div class="seat s3"><span class="pos">3</span><span class="who">Open seat</span></div>
+    </div>
+  </main>
+
+  <section class="features">
+    <article><h3>Log every mock</h3><p>Marks, correct, incorrect, unanswered and time taken. Percentage and accuracy are worked out for you.</p></article>
+    <article><h3>Shared leaderboard</h3><p>Ranked by average score. Ties go to the higher best score, then the latest score.</p></article>
+    <article><h3>Spot the trend</h3><p>Charts show if you are improving or slipping, and how you compare with the other two.</p></article>
+    <article><h3>Share a scorecard</h3><p>Turn any result into an image or a WhatsApp message.</p></article>
+  </section>
+  <footer class="foot">Private platform for three students. Not open to the public.</footer>
+</section>
+
+<!-- ============ AUTH ============ -->
+<section id="view-auth" class="view">
+  <div class="auth-wrap">
+    <button class="btn ghost small" data-go="home">Back</button>
+    <div class="auth-card">
+      <h2 id="auth-title">Log in</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-mode="login">Log in</button>
+        <button class="tab" data-mode="register">Register</button>
+      </div>
+
+      <form id="auth-form" novalidate>
+        <label class="reg-only">Full name
+          <input type="text" id="f-name" autocomplete="name" placeholder="Your name on the leaderboard">
+        </label>
+        <label>Email
+          <input type="email" id="f-email" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label>Password
+          <input type="password" id="f-pass" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required>
+        </label>
+        <p id="auth-msg" class="msg" role="status"></p>
+        <button class="btn gold wide" type="submit" id="auth-submit">Log in</button>
+      </form>
+
+      <button class="btn ghost wide" id="preview-btn">Preview dashboard design</button>
+      <p class="hint">Real sign-in is switched on in Phase 2 when Firebase is connected.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP (dashboard shell) ============ -->
+<section id="view-app" class="view">
+  <div class="app">
+    <aside class="side">
+      <a class="brand" href="#home">RankArena</a>
+      <nav class="menu" id="menu">
+        <button class="active" data-page="dashboard">Dashboard</button>
+        <button data-page="results">My Mock Results</button>
+        <button data-page="leaderboard">Leaderboard</button>
+        <button data-page="analytics">Analytics</button>
+        <button data-page="arena">Mock Test Arena</button>
+      </nav>
+      <button class="btn ghost small" id="logout-btn">Leave preview</button>
+    </aside>
+
+    <main class="content">
+      <div class="preview-banner" id="preview-banner">Design preview. No account is connected, so every figure is empty until Phase 2 and 3.</div>
+
+      <!-- Dashboard page -->
+      <div class="page active" id="page-dashboard">
+        <h2 class="page-title">Welcome, <span id="student-name">Student</span></h2>
+
+        <div class="stats">
+          <div class="stat rank"><span class="k">Current rank</span><span class="v" data-stat="rank">-</span><span class="s">of 3 students</span></div>
+          <div class="stat"><span class="k">Mocks attempted</span><span class="v" data-stat="count">0</span></div>
+          <div class="stat"><span class="k">Average score</span><span class="v" data-stat="avg">-</span></div>
+          <div class="stat"><span class="k">Highest score</span><span class="v" data-stat="high">-</span></div>
+          <div class="stat"><span class="k">Latest score</span><span class="v" data-stat="latest">-</span></div>
+          <div class="stat"><span class="k">Overall accuracy</span><span class="v" data-stat="acc">-</span></div>
+        </div>
+
+        <div class="grid2">
+          <section class="panel">
+            <h3>Score progression</h3>
+            <div class="empty chart-empty">
+              <svg viewBox="0 0 200 60" aria-hidden="true"><path d="M0 50 H200" /><path class="dash" d="M0 48 C40 46 60 30 100 28 S160 10 200 8" /></svg>
+              <p>Your line appears here after your first mock result.</p>
+            </div>
+          </section>
+          <section class="panel">
+            <h3>Recent activity</h3>
+            <div class="empty">
+              <p>No mocks logged yet.</p>
+              <button class="btn gold small" data-page-go="results">Add your first result</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Other pages: filled in by js/app.js until their phase is built -->
+      <div class="page" id="page-results"></div>
+      <div class="page" id="page-leaderboard"></div>
+      <div class="page" id="page-analytics"></div>
+      <div class="page" id="page-arena"></div>
+    </main>
+  </div>
+</section>
+
+<script src="js/app.js"></script>
+</body>
+</html>
